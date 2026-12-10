@@ -1,63 +1,37 @@
 # SQL Analytics Portfolio
 
-A portfolio of reusable SQL patterns for sales and customer analytics, using SQLite to demonstrate query quality and business reasoning.
+Reusable SQLite query examples for sales analysis, with a focus on aggregation, customer ranking, and time-based comparisons.
 
 **Author:** Ruqia Rasheed
 
----
+## Query index
 
-## 📁 Query Index
+| File | Analysis |
+|---|---|
+| [01_basic_aggregations.sql](queries/01_basic_aggregations.sql) | Revenue and order metrics by category |
+| [05_ctes.sql](queries/05_ctes.sql) | Top customers by region compared with the regional average |
+| [06_window_functions.sql](queries/06_window_functions.sql) | Category ranking, running revenue, and change from the previous sale |
 
-| # | File | Concept | Dataset |
-|---|---|---|---|
-| 01 | [basic_aggregations.sql](queries/01_basic_aggregations.sql) | COUNT, SUM, AVG, GROUP BY | Sales data |
-| 02 | [filtering_sorting.sql](queries/02_filtering_sorting.sql) | WHERE, HAVING, ORDER BY | Sales data |
-| 03 | [joins.sql](queries/03_joins.sql) | INNER, LEFT, RIGHT JOIN | Customers + Orders |
-| 04 | [subqueries.sql](queries/04_subqueries.sql) | Nested SELECT, EXISTS | Sales data |
-| 05 | [ctes.sql](queries/05_ctes.sql) | WITH clause, readable logic | Sales data |
-| 06 | [window_functions.sql](queries/06_window_functions.sql) | ROW_NUMBER, RANK, LAG, LEAD | Sales data |
-| 07 | [date_functions.sql](queries/07_date_functions.sql) | STRFTIME, date math | Orders |
-| 08 | [case_statements.sql](queries/08_case_statements.sql) | Conditional logic in SQL | Customers |
+## Data requirements
 
-*More queries added weekly as I learn new concepts.*
+The repository contains query examples but does not include a database or sample data. Each query expects a SQLite table named `sales` with these columns:
 
----
-
-## 🗂️ Datasets Used
-
-All datasets are included in `/datasets/` as `.csv` files, loaded into SQLite for querying.
-
-- `sales.csv` — mock sales transactions
-- `customers.csv` — customer records
-- `orders.csv` — order history
-
----
-
-## 🏃 How to Run
-
-```bash
-# Clone the repo
-git clone https://github.com/ruqsmohammed03-rgb/sql-analytics.git
-cd sql-analytics
-
-# Open SQLite with a dataset
-sqlite3 datasets/sales.db
-
-# Or run a query file directly
-sqlite3 datasets/sales.db < queries/01_basic_aggregations.sql
+```sql
+CREATE TABLE sales (
+    sale_date TEXT,
+    category TEXT,
+    customer_id TEXT,
+    region TEXT,
+    revenue REAL
+);
 ```
 
----
+Load data with this schema into `sales.db`, then run a query from the repository root:
 
-## 📖 What I Learned
+```bash
+sqlite3 sales.db < queries/01_basic_aggregations.sql
+sqlite3 sales.db < queries/05_ctes.sql
+sqlite3 sales.db < queries/06_window_functions.sql
+```
 
-Each query file includes comments explaining:
-- What question it answers
-- Why that SQL concept matters
-- What I found surprising or tricky
-
----
-
-## 🔗 Next Step
-
-This SQL foundation feeds directly into my [data pipeline project](https://github.com/ruqsmohammed03-rgb/data-pipeline), where I use Python + SQL together.
+The queries include business questions and notes about their analytical logic.

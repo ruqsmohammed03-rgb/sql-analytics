@@ -16,7 +16,5 @@ FROM sales
 GROUP BY category
 ORDER BY total_revenue DESC;
 
--- What I learned:
--- ROUND() is essential for clean output — raw AVG gives ugly floats.
--- ORDER BY DESC on an aggregate lets you instantly see your top performers.
--- GROUP BY collapses all rows with the same category into one summary row.
+-- Interpretation: Compare category-level revenue and average order value.
+-- Validate the source table's grain before treating each row as an order.

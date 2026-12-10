@@ -39,8 +39,5 @@ SELECT
 FROM sales
 ORDER BY category, sale_date;
 
--- What I learned:
--- Window functions do NOT collapse rows (unlike GROUP BY) — you keep all rows.
--- PARTITION BY is like GROUP BY but within the window — huge concept.
--- LAG/LEAD let you look at previous/next rows — critical for time series, which
---   is foundational for ML feature engineering on temporal data.
+-- Interpretation: Window calculations preserve the sale-level row grain.
+-- LAG compares each sale with the previous sale in its category.

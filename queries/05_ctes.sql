@@ -43,7 +43,5 @@ FROM ranked_customers
 WHERE rank <= 3
 ORDER BY region, rank;
 
--- What I learned:
--- CTEs make complex queries readable by naming each step.
--- Without CTEs, this would be deeply nested subqueries — nearly unreadable.
--- This pattern (build up logic in layers) is fundamental to data engineering.
+-- Interpretation: Compare each customer's regional revenue with the
+-- region-wide average; ROW_NUMBER returns exactly three customers per region.
