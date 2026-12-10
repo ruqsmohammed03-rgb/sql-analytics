@@ -1,8 +1,8 @@
 # SQL Analytics Portfolio
 
-A growing collection of real-world SQL queries — from basics to advanced — applied to interesting datasets.
+A portfolio of reusable SQL patterns for sales and customer analytics, using SQLite to demonstrate query quality and business reasoning.
 
-> **Why I built this:** SQL is the language of data. Before you can build AI systems, you need to be fluent in asking questions of data. This repo documents my journey from simple selects to complex analytical queries.
+**Author:** Ruqia Rasheed
 
 ---
 
