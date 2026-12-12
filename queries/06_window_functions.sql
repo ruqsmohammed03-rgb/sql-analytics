@@ -2,8 +2,8 @@
 -- Query 06: Window Functions
 -- Question: For each sale, what is the running total, the rank
 --           within its category, and how did revenue change
---           compared to the previous month?
--- Concepts: ROW_NUMBER, RANK, SUM OVER, LAG, LEAD
+--           compared to the previous sale in that category?
+-- Concepts: RANK, SUM OVER, LAG
 -- ============================================================
 
 SELECT
@@ -20,24 +20,24 @@ SELECT
     -- Running total of revenue over time (per category)
     SUM(revenue) OVER (
         PARTITION BY category
-        ORDER BY sale_date
+        ORDER BY sale_date, customer_id, revenue
         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
     ) AS running_total,
 
     -- Revenue from previous row (previous sale in category)
     LAG(revenue, 1) OVER (
         PARTITION BY category
-        ORDER BY sale_date
+        ORDER BY sale_date, customer_id, revenue
     ) AS prev_sale_revenue,
 
     -- Revenue change vs previous sale
     revenue - LAG(revenue, 1) OVER (
         PARTITION BY category
-        ORDER BY sale_date
+        ORDER BY sale_date, customer_id, revenue
     ) AS revenue_change
 
 FROM sales
-ORDER BY category, sale_date;
+ORDER BY category, sale_date, customer_id, revenue;
 
 -- Interpretation: Window calculations preserve the sale-level row grain.
 -- LAG compares each sale with the previous sale in its category.
